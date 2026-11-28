@@ -543,6 +543,92 @@ function initEvents() {
     newsletterForm.reset();
   });
 
+  const reviewCarousel = $("[data-review-carousel]");
+  if (reviewCarousel) {
+    const track = $(".review-track", reviewCarousel);
+    const prev = $("[data-carousel-prev]", reviewCarousel);
+    const next = $("[data-carousel-next]", reviewCarousel);
+    const dots = $("[data-carousel-dots]", reviewCarousel);
+
+    if (track && prev && next && dots) {
+      const positions = () => {
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        const trackRect = track.getBoundingClientRect();
+        const starts = $$(".review-card", track).map((card) => {
+          const left = card.getBoundingClientRect().left - trackRect.left + track.scrollLeft;
+          return Math.round(Math.min(Math.max(left, 0), max));
+        });
+        return starts.filter((value, index) => starts.indexOf(value) === index);
+      };
+      const lastIndex = () => Math.max(0, positions().length - 1);
+      const currentIndex = () => {
+        const list = positions();
+        return list.reduce((best, position, index) => {
+          const distance = Math.abs(position - track.scrollLeft);
+          const bestDistance = Math.abs(list[best] - track.scrollLeft);
+          return distance < bestDistance ? index : best;
+        }, 0);
+      };
+      let dotCount = -1;
+
+      const update = () => {
+        const index = currentIndex();
+        const last = lastIndex();
+        Array.from(dots.children).forEach((dot, i) => {
+          const active = i === index;
+          dot.classList.toggle("is-active", active);
+          if (active) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+        prev.disabled = index === 0;
+        next.disabled = index === last;
+      };
+
+      const goTo = (index) => {
+        const list = positions();
+        const target = Math.max(0, Math.min(index, list.length - 1));
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        track.scrollTo({ left: list[target] || 0, behavior });
+        update();
+      };
+
+      const buildDots = () => {
+        const count = lastIndex() + 1;
+        if (count === dotCount) return;
+        dotCount = count;
+        dots.replaceChildren();
+        for (let i = 0; i < count; i += 1) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "reviews__dot";
+          dot.setAttribute("aria-label", `Go to review ${i + 1} of ${count}`);
+          dot.addEventListener("click", () => goTo(i));
+          dots.append(dot);
+        }
+        update();
+      };
+
+      prev.addEventListener("click", () => goTo(currentIndex() - 1));
+      next.addEventListener("click", () => goTo(currentIndex() + 1));
+      track.addEventListener("scroll", update, { passive: true });
+      track.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          goTo(currentIndex() + 1);
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          goTo(currentIndex() - 1);
+        }
+      });
+      window.addEventListener("resize", () => {
+        buildDots();
+        update();
+      });
+      buildDots();
+    }
+  }
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if ($(".checkout-layer.is-open")) {

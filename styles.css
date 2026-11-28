@@ -1510,20 +1510,41 @@ fieldset {
   font-weight: 600;
 }
 
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.reviews__carousel {
+  position: relative;
+}
+
+.review-track {
+  display: flex;
   gap: 18px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  padding: 6px 2px 14px;
+  margin: -6px -2px -14px;
+  scrollbar-width: none;
+}
+
+.review-track::-webkit-scrollbar {
+  display: none;
 }
 
 .review-card {
   display: flex;
+  flex: 0 0 clamp(280px, 32vw, 380px);
   flex-direction: column;
   min-height: 270px;
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--paper);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.review-card:last-child {
+  scroll-snap-align: end;
 }
 
 .review-card--feature {
@@ -1586,6 +1607,67 @@ fieldset {
   color: var(--muted);
   font-size: 10.5px;
   text-align: center;
+}
+
+.reviews__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.reviews__nav {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms var(--ease), opacity 180ms ease;
+}
+
+.reviews__nav:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.reviews__nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.reviews__nav .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.reviews__arrow--prev {
+  transform: rotate(180deg);
+}
+
+.reviews__dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 20px;
+}
+
+.reviews__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(23, 59, 43, 0.25);
+  transition: width 180ms var(--ease), background-color 180ms ease;
+}
+
+.reviews__dot.is-active {
+  width: 22px;
+  background: var(--ink);
 }
 
 /* Shop */
@@ -2326,6 +2408,7 @@ fieldset {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 20px;
   padding-top: 24px;
   border-top: 1px solid rgba(247, 241, 228, 0.14);
@@ -2340,6 +2423,43 @@ fieldset {
 
 .footer__legal a:hover {
   color: var(--cream);
+}
+
+.footer__payment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(247, 241, 228, 0.16);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.payment-badge--paypal {
+  color: #003087;
+  font-style: italic;
+}
+
+.payment-badge--paypal b {
+  color: #009cde;
+}
+
+.payment-badge--razorpay {
+  min-width: 90px;
+  background: #e8f5ee;
+  color: #0b7a4b;
 }
 
 .footer__disclaimer {
@@ -3415,11 +3535,8 @@ fieldset {
     font-size: 54px;
   }
 
-  .review-grid {
-    grid-template-columns: 1fr;
-  }
-
   .review-card {
+    flex-basis: min(78vw, 340px);
     min-height: 230px;
   }
 
