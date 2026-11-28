@@ -1,0 +1,11 @@
+# Ignore environment secrets
+.env
+
+# Ignore dependencies and build folders
+node_modules/
+dist/
+
+# Ignore OS files
+.DS_Store
+
+*.zip

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mynee is a whole-food dry fruit blend for daily joint support, made with almonds, walnuts, figs, apricots, raisins and pumpkin seeds.">
+  <meta name="theme-color" content="#173B2B">
+  <title>Mynee — A daily handful for joint support</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M5.5 8.5h13l1 12h-15l1-12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M9 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 2.8 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.4l6.2-.9L12 2.8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M19.8 4.2C12 4.3 5 8.6 5 15.1c0 2.3 1.3 4.1 3.4 4.8 5.6 1.8 11.4-4.8 11.4-15.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M4.5 20.5C6.7 14 11 10.5 16.5 8.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5.2c0 4.5 2.8 7.9 7 9.8 4.2-1.9 7-5.3 7-9.8V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path d="M3 6h11v10H3V6Zm11 4h3.5L21 13.5V16h-7V10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="7" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="17" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 4.5 4.5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24">
+      <path d="M4 11h16c0 4.4-3.6 8-8 8s-8-3.6-8-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8 7c0-1.2 1-1.8 1-3M12 7c0-1.2 1-1.8 1-3M16 7c0-1.2 1-1.8 1-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2C7.7 17.4 4 14.3 4 10.2A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 8 2.2c0 4.1-3.7 7.2-8 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24">
+      <path d="M4 15.5c3.5 0 4.5-7 8-7s4.5 7 8 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M15 5.5h5v5M9 18.5H4v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24">
+      <path d="M14.8 21v-7.4h2.5l.4-2.9h-2.9V8.3c0-.8.2-1.4 1.4-1.4h1.5V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.7H9.1v2.9h2.5V21h3.2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24">
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m10.3 9.2 5 2.8-5 2.8V9.2Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <p><span class="announcement__dot"></span> Free shipping on orders over ₹1,999</p>
+      <p class="announcement__center">30-day happiness guarantee</p>
+      <p class="announcement__right">Small-batch made in India</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Mynee home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M9 29C3 22 4 12 12 6c6 6 6 16-3 23Z" fill="#173B2B"/><path d="M17 27c9 0 15-6 17-16-9-1-16 5-17 16Z" fill="#7F9465"/></svg>
+        </span>
+        <span class="brand__word">mynee</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#shop">Shop</a>
+        <a href="#blend">The blend</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="button button--small header__buy" href="#shop">Buy Mynee</a>
+        <button class="cart-button" id="openCart" aria-label="Open bag" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-button__label">Bag</span>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="menu-button" id="openMenu" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__top">
+      <a class="brand" href="#top" aria-label="Mynee home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M9 29C3 22 4 12 12 6c6 6 6 16-3 23Z" fill="#173B2B"/><path d="M17 27c9 0 15-6 17-16-9-1-16 5-17 16Z" fill="#7F9465"/></svg>
+        </span>
+        <span class="brand__word">mynee</span>
+      </a>
+      <button class="icon-button" id="closeMenu" aria-label="Close menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile primary">
+      <a href="#shop"><span>Shop Mynee</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#blend"><span>The blend</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#benefits"><span>Benefits</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#reviews"><span>Reviews</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#faq"><span>FAQ</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <p>One spoon. Every morning.</p>
+      <a class="button" href="#shop">Shop Mynee — ₹1,999</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Daily joint support, from the pantry</p>
+          <h1>A daily handful for the joints that carry you.</h1>
+          <p class="hero__lede">Mynee is a whole-food dry fruit blend made for everyday joint comfort, easy movement and the strength to keep going. Six real ingredients. Nothing synthetic.</p>
+          <div class="hero__actions">
+            <a class="button button--large" href="#shop">Shop Mynee <span class="button__price">₹1,999</span></a>
+            <a class="text-link" href="#blend">See what's inside <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="hero__proof">
+            <div class="rating">
+              <span class="stars" aria-label="Rated 4.9 out of 5">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              </span>
+              <span>4.9 · 214 reviews</span>
+            </div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <span class="proof-item"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Free shipping ₹1,999+</span>
+          </div>
+          <ul class="hero__notes" aria-label="Product highlights">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 30 daily servings</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No added sugar</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No fillers or flavours</li>
+          </ul>
+        </div>
+
+        <div class="hero__stage" aria-label="A jar of Mynee Joint Nutri-Blend surrounded by whole-food ingredients">
+          <div class="hero__arch">
+            <span class="hero__ring" aria-hidden="true"></span>
+            <span class="hero__leaf hero__leaf--one" aria-hidden="true"></span>
+            <span class="hero__leaf hero__leaf--two" aria-hidden="true"></span>
+            <span class="hero__leaf hero__leaf--three" aria-hidden="true"></span>
+            <img class="hero__jar" src="assets/mynee-jar.svg" alt="Mynee Joint Nutri-Blend jar with a cream label and a photo of nuts and dried fruit" width="440" height="780">
+            <div class="stage-card stage-card--ingredients">
+              <img src="assets/ingredients-nuts.jpg" alt="" width="900" height="600">
+              <div>
+                <strong>6 whole foods</strong>
+                <span>Nothing synthetic</span>
+              </div>
+            </div>
+            <div class="stage-seal">
+              <span class="stage-seal__small">one jar</span>
+              <strong>30</strong>
+              <span class="stage-seal__small">daily servings</span>
+            </div>
+            <span class="stage-note">food first, always.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ingredient-ribbon" aria-label="Ingredients in Mynee">
+        <div class="container ingredient-ribbon__inner">
+          <span>Almonds</span><span class="ribbon-leaf" aria-hidden="true">✦</span>
+          <span>Walnuts</span><span class="ribbon-leaf" aria-hidden="true">✦</span>
+          <span>Black raisins</span><span class="ribbon-leaf" aria-hidden="true">✦</span>
+          <span>Dried apricots</span><span class="ribbon-leaf" aria-hidden="true">✦</span>
+          <span>Mission figs</span><span class="ribbon-leaf" aria-hidden="true">✦</span>
+          <span>Pumpkin seeds</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blend" id="blend">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot"></span> Inside the blend</p>
+            <h2>Six ingredients. One very good habit.</h2>
+          </div>
+          <p class="section-head__copy">No powders, no mystery blends. Just fruit and nuts, portioned with care and dried slowly to keep their flavour—and their goodness—intact.</p>
+        </div>
+
+        <div class="blend__grid">
+          <div class="blend__visual">
+            <img src="assets/ingredients-nuts.jpg" alt="Almonds and walnuts scattered across a warm neutral surface" width="900" height="600" loading="lazy">
+            <div class="blend__caption">
+              <span class="blend__caption-mark"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+              <p><strong>Nothing added.</strong> Nothing hidden.</p>
+            </div>
+            <div class="blend__mini-stat">
+              <strong>250g</strong>
+              <span>one month of mornings</span>
+            </div>
+          </div>
+
+          <div class="blend__list-wrap">
+            <div class="ingredient-list" role="group" aria-label="Explore the ingredients">
+              <button class="ingredient-row is-active" type="button" data-ingredient="almonds" aria-pressed="true">
+                <span class="ingredient-row__name">Almonds</span>
+                <span class="ingredient-row__note">Vitamin E + magnesium</span>
+                <span class="ingredient-row__plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </button>
+              <button class="ingredient-row" type="button" data-ingredient="walnuts" aria-pressed="false">
+                <span class="ingredient-row__name">Walnuts</span>
+                <span class="ingredient-row__note">Plant omega-3 ALA</span>
+                <span class="ingredient-row__plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </button>
+              <button class="ingredient-row" type="button" data-ingredient="raisins" aria-pressed="false">
+                <span class="ingredient-row__name">Black raisins</span>
+                <span class="ingredient-row__note">Naturally sweet polyphenols</span>
+                <span class="ingredient-row__plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </button>
+              <button class="ingredient-row" type="button" data-ingredient="apricots" aria-pressed="false">
+                <span class="ingredient-row__name">Dried apricots</span>
+                <span class="ingredient-row__note">Potassium + fibre</span>
+                <span class="ingredient-row__plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </button>
+              <button class="ingredient-row" type="button" data-ingredient="figs" aria-pressed="false">
+                <span class="ingredient-row__name">Mission figs</span>
+                <span class="ingredient-row__note">Calcium + fibre</span>
+                <span class="ingredient-row__plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </button>
+              <button class="ingredient-row" type="button" data-ingredient="pumpkin" aria-pressed="false">
+                <span class="ingredient-row__name">Pumpkin seeds</span>
+                <span class="ingredient-row__note">Zinc + magnesium</span>
+                <span class="ingredient-row__plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              </button>
+            </div>
+
+            <div class="ingredient-detail" id="ingredientDetail" aria-live="polite">
+              <p class="ingredient-detail__label">Why it's in the jar</p>
+              <h3 id="ingredientName">Almonds</h3>
+              <p id="ingredientText">A gentle crunch with magnesium for normal muscle function and vitamin E to help protect cells from oxidative stress.</p>
+              <span class="ingredient-detail__tag" id="ingredientTag">Vitamin E + magnesium</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits" id="benefits">
+      <div class="container benefits__grid">
+        <div class="benefits__media">
+          <img src="assets/lifestyle-woman.jpg" alt="A smiling older woman walking her bicycle through a green park" width="900" height="600" loading="lazy">
+          <div class="benefits__quote">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p>For the walks, the gardens, the stairs—and all the good years ahead.</p>
+          </div>
+          <div class="benefits__badge">
+            <span>the long-run ritual</span>
+            <strong>One spoon. Every morning.</strong>
+          </div>
+        </div>
+
+        <div class="benefits__content">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Why Mynee</p>
+          <h2>Support that moves with you.</h2>
+          <p class="benefits__lede">A joint blend shouldn't feel like a chore. Mynee is food you'll actually look forward to—made to support the body that carries you through every ordinary, excellent day.</p>
+
+          <div class="benefit-list">
+            <article class="benefit-item">
+              <span class="benefit-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-motion"/></svg></span>
+              <div>
+                <h3>Comfort with every step</h3>
+                <p>Magnesium and plant omega-3 ALA from almonds and walnuts support normal joint and muscle function.</p>
+              </div>
+            </article>
+            <article class="benefit-item">
+              <span class="benefit-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <div>
+                <h3>Strength from real food</h3>
+                <p>Pumpkin seeds and figs bring zinc, calcium and fibre to your daily routine—no synthetic extras.</p>
+              </div>
+            </article>
+            <article class="benefit-item">
+              <span class="benefit-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
+              <div>
+                <h3>Steady, slow-release energy</h3>
+                <p>Fruit and nuts together make a satisfying snack that helps keep you going between meals.</p>
+              </div>
+            </article>
+            <article class="benefit-item">
+              <span class="benefit-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+              <div>
+                <h3>A habit you'll keep</h3>
+                <p>Naturally sweet, softly chewy and ready when you are. One spoon is all it takes.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="stat-row" aria-label="Mynee at a glance">
+            <div><strong>6</strong><span>whole foods</span></div>
+            <div><strong>0</strong><span>fillers</span></div>
+            <div><strong>30</strong><span>daily servings</span></div>
+            <div><strong>1</strong><span>good habit</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ritual">
+      <div class="container ritual__grid">
+        <div class="ritual__intro">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> The daily ritual</p>
+          <h2>A small ritual. A world of difference.</h2>
+          <p>No capsules. No complicated schedule. Just one satisfying spoonful, woven into the morning you already have.</p>
+          <a class="text-link text-link--light" href="#shop">Start your ritual <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="ritual__steps">
+          <article class="ritual-step">
+            <span class="ritual-step__num">01</span>
+            <span class="ritual-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-bowl"/></svg></span>
+            <h3>Spoon</h3>
+            <p>Add one 30g serving—about a heaped tablespoon—to a bowl.</p>
+          </article>
+          <article class="ritual-step">
+            <span class="ritual-step__num">02</span>
+            <span class="ritual-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+            <h3>Make it yours</h3>
+            <p>Top yoghurt or porridge, stir into warm milk, or eat it straight.</p>
+          </article>
+          <article class="ritual-step">
+            <span class="ritual-step__num">03</span>
+            <span class="ritual-step__icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
+            <h3>Repeat</h3>
+            <p>Keep the jar where you'll see it. One month, one morning at a time.</p>
+          </article>
+        </div>
+      </div>
+      <div class="ritual__marquee" aria-hidden="true">
+        <span>good food · good movement · good years · good food · good movement · good years ·</span>
+      </div>
+    </section>
+
+    <section class="section standard">
+      <div class="container standard__grid">
+        <div class="standard__seal-wrap">
+          <div class="standard__seal" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="sealPath" d="M100,100 m-73,0 a73,73 0 1,1 146,0 a73,73 0 1,1 -146,0"/></defs>
+              <circle cx="100" cy="100" r="96" fill="#F7F1E4"/>
+              <circle cx="100" cy="100" r="78" fill="none" stroke="#173B2B" stroke-width="1.5"/>
+              <text fill="#173B2B" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.1">
+                <textPath href="#sealPath" startOffset="2%">NUTRITION-FIRST · SMALL BATCH · DAILY RITUAL ·</textPath>
+              </text>
+              <path d="M83 75c-8 10-8 22 0 32 8-10 8-22 0-32Z" fill="#7F9465"/>
+              <path d="M91 106c11 0 19-8 21-21-12-2-20 7-21 21Z" fill="#173B2B"/>
+              <text x="100" y="132" text-anchor="middle" fill="#173B2B" font-family="Fraunces, Georgia, serif" font-size="19" font-style="italic">mynee</text>
+            </svg>
+          </div>
+          <p class="standard__seal-note">Made with a nutrition-first standard.</p>
+        </div>
+
+        <div class="standard__content">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> The Mynee standard</p>
+          <blockquote>“If it wouldn't belong on a breakfast table, it doesn't belong in our jar.”</blockquote>
+          <p class="standard__attribution">The Mynee kitchen</p>
+          <div class="standard__pillars">
+            <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Six recognisable whole foods</span></div>
+            <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>No added sugar or syrups</span></div>
+            <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>No synthetic flavours or fillers</span></div>
+          </div>
+        </div>
+
+        <div class="standard__photo">
+          <img src="assets/lifestyle-support.jpg" alt="An older woman and a younger man walking together outdoors, both smiling" width="900" height="600" loading="lazy">
+          <span class="standard__photo-label">Made for the long run</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="reviews__head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot"></span> Word from the kitchen table</p>
+            <h2>Loved in real morning routines.</h2>
+          </div>
+          <div class="reviews__score">
+            <strong>4.9</strong>
+            <div>
+              <span class="stars" aria-label="Rated 4.9 out of 5">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              </span>
+              <span>214 reviews</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“I keep the jar next to the kettle. One spoon in my porridge and I'm set for the morning.”</blockquote>
+            <footer><span>Mira L.</span><span>Verified buyer</span></footer>
+          </article>
+          <article class="review-card review-card--feature">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“Finally, something I actually look forward to taking. The figs and apricots make it feel like a treat, not a supplement.”</blockquote>
+            <footer><span>Anika R.</span><span>Verified buyer</span></footer>
+          </article>
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>“It feels like food, not a pill. That's the whole point for me. I've already ordered a jar for my sister.”</blockquote>
+            <footer><span>Ruth M.</span><span>Verified buyer</span></footer>
+          </article>
+        </div>
+        <p class="reviews__note">Individual experiences vary. Mynee is a food product, not a medicine.</p>
+      </div>
+    </section>
+
+    <section class="section shop" id="shop">
+      <div class="container shop__grid">
+        <div class="shop__visual">
+          <div class="shop__visual-ring" aria-hidden="true"></div>
+          <img src="assets/mynee-jar.svg" alt="Mynee Joint Nutri-Blend, 250g jar" width="440" height="780">
+          <div class="shop__visual-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
+            <span>Whole-food support,<br>one spoon at a time.</span>
+          </div>
+          <div class="shop__visual-stat"><strong>250g</strong><span>30 servings</span></div>
+        </div>
+
+        <div class="shop__panel">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Bring Mynee home</p>
+          <div class="shop__title-row">
+            <h2>Joint Nutri-Blend</h2>
+            <span class="shop__price" id="shopPrice">₹1,999</span>
+          </div>
+          <div class="shop__meta">
+            <span class="rating">
+              <span class="stars" aria-label="Rated 4.9 out of 5">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              </span>
+              4.9 · 214 reviews
+            </span>
+            <span>250g · 30 servings</span>
+          </div>
+          <p class="shop__desc">A naturally sweet, softly crunchy mix of almonds, walnuts, figs, apricots, black raisins and pumpkin seeds. One spoon daily, however you like it.</p>
+
+          <fieldset class="purchase-options">
+            <legend class="sr-only">Choose a purchase option</legend>
+            <label class="purchase-option">
+              <input type="radio" name="purchaseType" value="one-time" checked>
+              <span class="purchase-option__radio" aria-hidden="true"></span>
+              <span class="purchase-option__main">
+                <span class="purchase-option__title">One-time purchase</span>
+                <span class="purchase-option__sub">Try a jar. No commitment.</span>
+              </span>
+              <span class="purchase-option__price">₹1,999</span>
+            </label>
+            <label class="purchase-option">
+              <input type="radio" name="purchaseType" value="subscribe">
+              <span class="purchase-option__radio" aria-hidden="true"></span>
+              <span class="purchase-option__main">
+                <span class="purchase-option__title">Subscribe &amp; save 15% <span class="mini-badge">Most popular</span></span>
+                <span class="purchase-option__sub">Delivered every 30 days. Skip or cancel anytime.</span>
+              </span>
+              <span class="purchase-option__price">₹1,699</span>
+            </label>
+          </fieldset>
+
+          <div class="shop__buy-row">
+            <div class="qty" aria-label="Quantity">
+              <button type="button" class="qty__btn" id="qtyMinus" aria-label="Decrease quantity">
+                <svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg>
+              </button>
+              <output id="shopQty" aria-live="polite">1</output>
+              <button type="button" class="qty__btn" id="qtyPlus" aria-label="Increase quantity">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+            </div>
+            <button class="button button--large button--full" id="addToBag">
+              <span id="addToBagLabel">Add to bag</span>
+              <span id="addToBagPrice">₹1,999</span>
+            </button>
+          </div>
+
+          <ul class="shop__trust">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Free shipping over ₹1,999</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> 30-day happiness guarantee</li>
+          </ul>
+
+          <div class="shop__details">
+            <details>
+              <summary>Ingredients &amp; nutrition <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="details__body">
+                <p><strong>Ingredients:</strong> Almonds, walnuts, black raisins, dried apricots, mission figs, pumpkin seeds.</p>
+                <p>Contains tree nuts. May contain traces of other nuts and seeds. Naturally occurring sugars and fats are present in the fruit and nuts.</p>
+              </div>
+            </details>
+            <details>
+              <summary>How to enjoy <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="details__body">
+                <p>Enjoy one 30g serving daily. Eat it straight from the jar, spoon it over yoghurt, or stir it through warm porridge or milk. Store in a cool, dry place and reseal after opening.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Shipping &amp; returns <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="details__body">
+                <p>Orders ship within 1–2 business days across India. Free shipping on orders over ₹1,999. Not sure yet? Our 30-day happiness guarantee has you covered—contact us and we'll help.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Questions, answered</p>
+          <h2>Good to know before your first spoon.</h2>
+          <p>Still curious? Write to us at <a href="mailto:hello@mynee.co">hello@mynee.co</a>—a real person will reply.</p>
+        </div>
+        <div class="faq__list">
+          <details class="faq-item" open>
+            <summary>What does Mynee taste like? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="faq-item__body"><p>Naturally sweet from figs, raisins and apricots, with a soft crunch from almonds, walnuts and pumpkin seeds. There's no added sugar, syrups or synthetic flavouring—just the ingredients doing their thing.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I use it? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="faq-item__body"><p>Enjoy one 30g serving daily—about a heaped tablespoon. Eat it straight, add it to yoghurt, or stir it into warm porridge or milk. Keep the jar somewhere you'll see it, and make it part of your morning.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is Mynee a replacement for medication? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="faq-item__body"><p>No. Mynee is a food product, not a treatment. If you have a medical condition, are pregnant or nursing, or take medication, speak with your healthcare professional before making changes to your diet.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How long does one jar last? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="faq-item__body"><p>One 250g jar contains 30 daily servings, so it's designed to last about a month at one spoon per day. The jar is resealable—keep it in a cool, dry place.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What's your shipping and returns policy? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="faq-item__body"><p>Orders ship within 1–2 business days across India. Shipping is free on orders over ₹1,999. If Mynee isn't for you, our 30-day happiness guarantee means you can contact us within 30 days of delivery and we'll make it right.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter__inner">
+        <div class="newsletter__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> A note from the kitchen</p>
+          <h2>Good habits, good recipes, good years.</h2>
+          <p>Occasional notes from Mynee—new batches, simple recipes and small reminders to slow down. No noise.</p>
+        </div>
+        <form class="newsletter__form" id="newsletterForm" novalidate>
+          <div class="newsletter__form-head">
+            <span class="newsletter__form-kicker">The Mynee letter</span>
+            <span class="newsletter__cadence">Once or twice a month</span>
+          </div>
+          <label class="sr-only" for="newsletterEmail">Email address</label>
+          <div class="newsletter__field">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <input type="email" id="newsletterEmail" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="newsletterMessage newsletterFine" required>
+            <button type="submit" aria-label="Subscribe to the newsletter"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <p class="newsletter__message" id="newsletterMessage" role="status" aria-live="polite"></p>
+          <p class="newsletter__fine" id="newsletterFine">By subscribing, you agree to our privacy policy. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand brand--footer" href="#top" aria-label="Mynee home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M9 29C3 22 4 12 12 6c6 6 6 16-3 23Z" fill="#F7F1E4"/><path d="M17 27c9 0 15-6 17-16-9-1-16 5-17 16Z" fill="#A9BC8F"/></svg>
+            </span>
+            <span class="brand__word">mynee</span>
+          </a>
+          <p class="footer__tagline">A spoonful a day, the Mynee way.</p>
+        </div>
+        <div class="footer__social" aria-label="Social links">
+          <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h3>Shop</h3>
+          <a href="#shop">Joint Nutri-Blend</a>
+          <a href="#shop">Subscribe &amp; save</a>
+          <a href="#shop">Shipping &amp; returns</a>
+        </div>
+        <div class="footer__col">
+          <h3>Learn</h3>
+          <a href="#blend">The blend</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer__col">
+          <h3>Contact</h3>
+          <a href="mailto:hello@mynee.co">hello@mynee.co</a>
+          <a href="#top">Wholesale enquiries</a>
+          <a href="#top">Press</a>
+        </div>
+        <div class="footer__col footer__col--note">
+          <h3>Made with care</h3>
+          <p>Small-batch, whole-food nutrition for the long run. Formulated with a nutrition-first approach.</p>
+        </div>
+      </div>
+
+      <p class="footer__company"><span>Syplak Food Division</span><span>FSSAI No. 20826010002893</span></p>
+
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Mynee. All rights reserved.</p>
+        <div class="footer__legal">
+          <a href="#top">Privacy</a>
+          <a href="#top">Terms</a>
+          <a href="#top">Accessibility</a>
+        </div>
+      </div>
+      <p class="footer__disclaimer">This product is a food, not a medicine. It is not intended to diagnose, treat, cure, or prevent any disease. Consult your healthcare professional before use. This is a demo storefront; product details and reviews are placeholder content.</p>
+    </div>
+  </footer>
+
+  <div class="cart-layer" id="cartLayer" aria-hidden="true">
+    <div class="cart-layer__backdrop" data-close-cart></div>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-drawer__head">
+        <div>
+          <h2 id="cartTitle">Your bag</h2>
+          <p><span id="cartDrawerCount">0</span> item<span id="cartDrawerPlural">s</span></p>
+        </div>
+        <button class="icon-button icon-button--bordered" id="closeCart" aria-label="Close bag">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="cart-shipping" id="cartShipping">
+        <p id="shippingMessage">Free shipping on orders over ₹1,999.</p>
+        <div class="cart-shipping__track"><span id="shippingProgress"></span></div>
+      </div>
+
+      <div class="cart-drawer__body" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <span class="cart-empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+          <h3>Your bag is empty.</h3>
+          <p>One jar. Thirty mornings. Start with a spoonful.</p>
+          <button class="button" id="emptyShop" data-close-cart>Shop Mynee</button>
+        </div>
+      </div>
+
+      <div class="cart-drawer__foot" id="cartFoot" hidden>
+        <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+        <p class="cart-note">Taxes and shipping calculated at checkout.</p>
+        <button class="button button--large button--full" id="checkoutBtn">Checkout <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="cart-continue" data-close-cart>Continue shopping</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="checkout-layer" id="checkoutLayer" aria-hidden="true">
+    <div class="checkout-layer__backdrop" data-close-checkout></div>
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="checkout-modal__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Demo checkout</p>
+          <h2 id="checkoutTitle">A good morning starts here.</h2>
+        </div>
+        <button class="icon-button icon-button--bordered" id="closeCheckout" aria-label="Close checkout">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="checkout-modal__body">
+        <form class="checkout-form" id="checkoutForm">
+          <p class="checkout-form__note">This is a demo checkout. No payment will be taken.</p>
+          <div class="field-row">
+            <label>First name<input type="text" name="firstName" autocomplete="given-name" required></label>
+            <label>Last name<input type="text" name="lastName" autocomplete="family-name" required></label>
+          </div>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Address<input type="text" name="address" autocomplete="street-address" required></label>
+          <div class="field-row">
+            <label>City<input type="text" name="city" autocomplete="address-level2" required></label>
+            <label>PIN code<input type="text" name="zip" autocomplete="postal-code" required></label>
+          </div>
+          <label>Country
+            <select name="country" autocomplete="country-name">
+              <option selected>India</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Australia</option>
+            </select>
+          </label>
+          <button class="button button--large button--full" type="submit" id="placeOrder">Place demo order <span id="checkoutTotal">₹0</span></button>
+        </form>
+
+        <aside class="checkout-summary">
+          <h3>Your order</h3>
+          <div id="checkoutItems"></div>
+          <div class="checkout-summary__row"><span>Subtotal</span><strong id="checkoutSubtotal">₹0</strong></div>
+          <div class="checkout-summary__row"><span>Shipping</span><strong id="checkoutShipping">₹0</strong></div>
+          <div class="checkout-summary__row checkout-summary__row--total"><span>Total</span><strong id="checkoutTotalSummary">₹0</strong></div>
+          <p class="checkout-summary__fine">Demo only. No payment will be processed.</p>
+        </aside>
+      </div>
+
+      <div class="checkout-success" id="checkoutSuccess" hidden>
+        <span class="checkout-success__mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <h3>Your demo order is in.</h3>
+        <p>No payment was taken. In a live store, this is where the confirmation and next steps would appear.</p>
+        <button class="button" id="successClose">Back to Mynee</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
