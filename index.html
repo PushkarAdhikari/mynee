@@ -144,11 +144,11 @@
 
       <div class="header__actions">
         <a class="button button--small header__buy" href="#shop">Buy Mynee</a>
-        <button class="cart-button" id="openCart" aria-label="Open bag" aria-haspopup="dialog">
+        <button class="cart-button" id="openCart" aria-label="Open checkout" aria-haspopup="dialog">
           <svg class="icon" aria-hidden="true">
             <use href="#i-bag" />
           </svg>
-          <span class="cart-button__label">Bag</span>
+          <span class="cart-button__label">Checkout</span>
           <span class="cart-count" id="cartCount" aria-live="polite">0</span>
         </button>
         <button class="menu-button" id="openMenu" aria-label="Open menu" aria-controls="mobileMenu"
@@ -987,89 +987,102 @@
     </div>
   </footer>
 
-  <div class="cart-layer" id="cartLayer" aria-hidden="true">
-    <div class="cart-layer__backdrop" data-close-cart></div>
-    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-      <div class="cart-drawer__head">
-        <div>
-          <h2 id="cartTitle">Your bag</h2>
-          <p><span id="cartDrawerCount">0</span> item<span id="cartDrawerPlural">s</span></p>
-        </div>
-        <button class="icon-button icon-button--bordered" id="closeCart" aria-label="Close bag">
-          <svg class="icon" aria-hidden="true">
-            <use href="#i-close" />
-          </svg>
-        </button>
+  <section class="store-page" id="cartPage" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="store-page__bar">
+      <a class="store-page__brand" href="#top" data-close-cart aria-label="Mynee home">mynee</a>
+      <button class="store-page__back" type="button" data-close-cart>← Back to shop</button>
+    </div>
+    <div class="container store-page__inner">
+      <div class="store-page__head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span> Step 1 of 2</p>
+        <h1 id="cartTitle">Your cart</h1>
+        <p>Review your bag before you continue to payment.</p>
       </div>
-
-      <div class="cart-shipping" id="cartShipping">
-        <p id="shippingMessage">Free shipping on orders over ₹1,999.</p>
-        <div class="cart-shipping__track"><span id="shippingProgress"></span></div>
-      </div>
-
-      <div class="cart-drawer__body" id="cartItems">
-        <div class="cart-empty" id="cartEmpty">
-          <span class="cart-empty__icon"><svg class="icon" aria-hidden="true">
-              <use href="#i-bag" />
-            </svg></span>
-          <h3>Your bag is empty.</h3>
-          <p>One jar. Thirty mornings. Start with a spoonful.</p>
-          <button class="button" id="emptyShop" data-close-cart>Shop Mynee</button>
-        </div>
-      </div>
-
-      <div class="cart-drawer__foot" id="cartFoot" hidden>
-        <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
-        <p class="cart-note">Taxes and shipping calculated at checkout.</p>
-        <button class="button button--large button--full" id="checkoutBtn">Checkout <svg class="icon"
-            aria-hidden="true">
-            <use href="#i-arrow" />
-          </svg></button>
-        <button class="cart-continue" data-close-cart>Continue shopping</button>
-      </div>
-    </aside>
-  </div>
-
-  <div class="checkout-layer" id="checkoutLayer" aria-hidden="true">
-    <div class="checkout-layer__backdrop" data-close-checkout></div>
-    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <div class="checkout-modal__head">
-        <div>
-          <p class="eyebrow"><span class="eyebrow__dot"></span> Demo checkout</p>
-          <h2 id="checkoutTitle">A good morning starts here.</h2>
-        </div>
-        <button class="icon-button icon-button--bordered" id="closeCheckout" aria-label="Close checkout">
-          <svg class="icon" aria-hidden="true">
-            <use href="#i-close" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="checkout-modal__body">
-        <form class="checkout-form" id="checkoutForm">
-          <p class="checkout-form__note">This is a demo checkout. No payment will be taken.</p>
-          <div class="field-row">
-            <label>First name<input type="text" name="firstName" autocomplete="given-name" required></label>
-            <label>Last name<input type="text" name="lastName" autocomplete="family-name" required></label>
+      <div class="store-page__grid">
+        <div class="store-page__card">
+          <div class="cart-head">
+            <h2><span id="cartDrawerCount">0</span> item<span id="cartDrawerPlural">s</span></h2>
+            <button class="icon-button icon-button--bordered" id="closeCart" aria-label="Close cart">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-close" />
+              </svg>
+            </button>
           </div>
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Address<input type="text" name="address" autocomplete="street-address" required></label>
-          <div class="field-row">
-            <label>City<input type="text" name="city" autocomplete="address-level2" required></label>
-            <label>PIN code<input type="text" name="zip" autocomplete="postal-code" required></label>
+
+          <div class="cart-shipping" id="cartShipping">
+            <p id="shippingMessage">Free shipping on orders over ₹1,999.</p>
+            <div class="cart-shipping__track"><span id="shippingProgress"></span></div>
           </div>
-          <label>Country
-            <select name="country" autocomplete="country-name">
-              <option selected>India</option>
-              <option>United States</option>
-              <option>United Kingdom</option>
-              <option>Canada</option>
-              <option>Australia</option>
-            </select>
-          </label>
-          <button class="button button--large button--full" type="submit" id="placeOrder">Place demo order <span
-              id="checkoutTotal">₹0</span></button>
-        </form>
+
+          <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
+              <span class="cart-empty__icon"><svg class="icon" aria-hidden="true">
+                  <use href="#i-bag" />
+                </svg></span>
+              <h3>Your cart is empty.</h3>
+              <p>One jar. Thirty mornings. Start with a spoonful.</p>
+              <button class="button" id="emptyShop" data-close-cart>Shop Mynee</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cart-panel" id="cartFoot" hidden>
+          <p class="cart-panel__label">Order summary</p>
+          <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+          <p class="cart-note">Taxes and shipping calculated at checkout.</p>
+          <button class="button button--large button--full" id="checkoutBtn">Continue to payment <svg class="icon"
+              aria-hidden="true">
+              <use href="#i-arrow" />
+            </svg></button>
+          <button class="cart-continue" data-close-cart>Keep shopping</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="store-page" id="paymentPage" role="dialog" aria-modal="true" aria-labelledby="paymentTitle" hidden>
+    <div class="store-page__bar">
+      <button class="store-page__back" type="button" data-back-cart>← Back to cart</button>
+      <button class="icon-button icon-button--bordered" id="closeCheckout" aria-label="Close payment page">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-close" />
+        </svg>
+      </button>
+    </div>
+    <div class="container store-page__inner">
+      <div class="store-page__head">
+        <p class="eyebrow"><span class="eyebrow__dot"></span> Step 2 of 2</p>
+        <h1 id="paymentTitle">Payment</h1>
+        <p>Add your details to place the demo order. No payment will be taken.</p>
+      </div>
+
+      <div class="store-page__grid" id="paymentContent">
+        <div class="payment-form-card">
+          <form class="checkout-form" id="checkoutForm">
+            <p class="checkout-form__note">This is a demo payment page. No card details are needed.</p>
+            <div class="field-row">
+              <label>First name<input type="text" name="firstName" autocomplete="given-name" required></label>
+              <label>Last name<input type="text" name="lastName" autocomplete="family-name" required></label>
+            </div>
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            <label>Address<input type="text" name="address" autocomplete="street-address" required></label>
+            <div class="field-row">
+              <label>City<input type="text" name="city" autocomplete="address-level2" required></label>
+              <label>PIN code<input type="text" name="zip" autocomplete="postal-code" required></label>
+            </div>
+            <label>Country
+              <select name="country" autocomplete="country-name">
+                <option selected>India</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Canada</option>
+                <option>Australia</option>
+              </select>
+            </label>
+            <button class="button button--large button--full" type="submit" id="placeOrder">Place demo order <span
+                id="checkoutTotal">₹0</span></button>
+          </form>
+        </div>
 
         <aside class="checkout-summary">
           <h3>Your order</h3>
@@ -1088,10 +1101,10 @@
           </svg></span>
         <h3>Your demo order is in.</h3>
         <p>No payment was taken. In a live store, this is where the confirmation and next steps would appear.</p>
-        <button class="button" id="successClose">Back to Mynee</button>
+        <button class="button" id="successClose" data-close-checkout>Back to Mynee</button>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

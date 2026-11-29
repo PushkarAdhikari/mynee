@@ -63,8 +63,13 @@ function shippingCost() {
 }
 
 function syncBodyLock() {
-  const hasOpenLayer = $(".cart-layer.is-open") || $(".checkout-layer.is-open") || $(".mobile-menu.is-open");
-  document.body.classList.toggle("is-locked", Boolean(hasOpenLayer));
+  const cartPage = $("#cartPage");
+  const paymentPage = $("#paymentPage");
+  const hasOpenLayer =
+    Boolean(cartPage && !cartPage.hidden) ||
+    Boolean(paymentPage && !paymentPage.hidden) ||
+    Boolean($(".mobile-menu.is-open"));
+  document.body.classList.toggle("is-locked", hasOpenLayer);
 }
 
 function showToast(message) {
@@ -238,19 +243,22 @@ function removeCartItem(type) {
 }
 
 function openCart() {
-  const layer = $("#cartLayer");
-  if (!layer) return;
-  layer.classList.add("is-open");
-  layer.setAttribute("aria-hidden", "false");
+  const page = $("#cartPage");
+  if (!page) return;
+
+  page.hidden = false;
+  page.setAttribute("aria-hidden", "false");
+  page.scrollTop = 0;
   syncBodyLock();
   window.setTimeout(() => $("#closeCart")?.focus(), 80);
 }
 
 function closeCart() {
-  const layer = $("#cartLayer");
-  if (!layer) return;
-  layer.classList.remove("is-open");
-  layer.setAttribute("aria-hidden", "true");
+  const page = $("#cartPage");
+  if (!page) return;
+
+  page.hidden = true;
+  page.setAttribute("aria-hidden", "true");
   syncBodyLock();
 }
 
@@ -285,9 +293,12 @@ function renderCheckoutSummary() {
 
 function openCheckout() {
   if (!state.cart.length) {
-    showToast("Add a jar to your bag first.");
+    showToast("Add a jar to your cart first.");
     return;
   }
+
+  const page = $("#paymentPage");
+  if (!page) return;
 
   closeCart();
   $("#toast")?.classList.remove("is-visible");
@@ -295,30 +306,35 @@ function openCheckout() {
 
   const form = $("#checkoutForm");
   const success = $("#checkoutSuccess");
-  const body = $(".checkout-modal__body");
+  const content = $("#paymentContent");
   form?.reset();
   if (success) success.hidden = true;
-  if (body) body.hidden = false;
+  if (content) content.hidden = false;
 
-  const layer = $("#checkoutLayer");
-  if (!layer) return;
-  layer.classList.add("is-open");
-  layer.setAttribute("aria-hidden", "false");
+  page.hidden = false;
+  page.setAttribute("aria-hidden", "false");
+  page.scrollTop = 0;
   syncBodyLock();
   window.setTimeout(() => $("input[name='firstName']")?.focus(), 80);
 }
 
 function closeCheckout() {
-  const layer = $("#checkoutLayer");
-  if (!layer) return;
-  layer.classList.remove("is-open");
-  layer.setAttribute("aria-hidden", "true");
+  const page = $("#paymentPage");
+  if (!page) return;
+
+  page.hidden = true;
+  page.setAttribute("aria-hidden", "true");
   syncBodyLock();
 
   const success = $("#checkoutSuccess");
-  const body = $(".checkout-modal__body");
+  const content = $("#paymentContent");
   if (success) success.hidden = true;
-  if (body) body.hidden = false;
+  if (content) content.hidden = false;
+}
+
+function backToCart() {
+  closeCheckout();
+  openCart();
 }
 
 function openMenu() {
@@ -345,7 +361,12 @@ function closeMenu() {
 function trapFocus(event) {
   if (event.key !== "Tab") return;
 
-  const activeLayer = $(".checkout-layer.is-open") || $(".cart-layer.is-open") || $(".mobile-menu.is-open");
+  let activeLayer = $(".mobile-menu.is-open");
+  const cartPage = $("#cartPage");
+  const paymentPage = $("#paymentPage");
+
+  if (!activeLayer && paymentPage && !paymentPage.hidden) activeLayer = paymentPage;
+  if (!activeLayer && cartPage && !cartPage.hidden) activeLayer = cartPage;
   if (!activeLayer) return;
 
   const focusable = $$(
@@ -443,6 +464,10 @@ function initEvents() {
     button.addEventListener("click", closeCheckout);
   });
 
+  $$("[data-back-cart]").forEach((button) => {
+    button.addEventListener("click", backToCart);
+  });
+
   $$(".mobile-menu a").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
@@ -494,9 +519,9 @@ function initEvents() {
     saveCart();
     renderCart();
 
-    const body = $(".checkout-modal__body");
+    const content = $("#paymentContent");
     const success = $("#checkoutSuccess");
-    if (body) body.hidden = true;
+    if (content) content.hidden = true;
     if (success) success.hidden = false;
     success?.querySelector("button")?.focus();
   });
@@ -631,9 +656,14 @@ function initEvents() {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      if ($(".checkout-layer.is-open")) {
-        closeCheckout();
-      } else if ($(".cart-layer.is-open")) {
+      const cartPage = $("#cartPage");
+      const paymentPage = $("#paymentPage");
+      const success = $("#checkoutSuccess");
+
+      if (paymentPage && !paymentPage.hidden) {
+        if (success && !success.hidden) closeCheckout();
+        else backToCart();
+      } else if (cartPage && !cartPage.hidden) {
         closeCart();
       } else if ($(".mobile-menu.is-open")) {
         closeMenu();
